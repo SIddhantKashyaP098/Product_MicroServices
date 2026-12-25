@@ -1,0 +1,21 @@
+﻿using BusinessLogicLayer.Mapper;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BusinessLogicLayer
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddBusinessLogicLayer(this IServiceCollection services)
+        {
+
+            // Add Business Logic LayerServices in to IOc Container
+            // Adding Auto mapper as Services.. like regisitering them in ioc container 
+
+            services.AddAutoMapper(typeof(AddProductRequestToProductMapping).Assembly);
+            return services;
+        }
+    }
+}

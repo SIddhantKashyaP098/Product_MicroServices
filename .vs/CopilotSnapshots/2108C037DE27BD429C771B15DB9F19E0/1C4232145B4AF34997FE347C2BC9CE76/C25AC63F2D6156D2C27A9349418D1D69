@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BusinessLogicLayer.DTO
+{
+    public class AddProductRequest {
+        string? ProductName { get; set; }
+            
+         CategoryOption CategoryOption , 
+            double UnitPrice,
+            int? QuantityInStock};
+
+
+    
+    }

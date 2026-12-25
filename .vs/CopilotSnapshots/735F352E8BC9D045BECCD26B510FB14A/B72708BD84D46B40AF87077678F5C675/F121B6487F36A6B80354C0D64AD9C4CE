@@ -1,0 +1,28 @@
+﻿using BusinessLogicLayer.DTO;
+using FluentValidation;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BusinessLogicLayer.Validators
+{
+    public class UpdateProductRequestValidators : AbstractValidator<ProductUpdateRequest>
+    {
+        public UpdateProductRequestValidators()
+        {
+            RuleFor(temp => temp.ProductName).NotEmpty()
+                .WithMessage("Product Name Cant be empty");
+
+            RuleFor(temp => temp.CategoryOption)
+                .IsInEnum().WithMessage("Category can be Electronics, HomeAppliances, Furniture, Accessories");
+
+            RuleFor(temp => temp.UnitPrice)
+                .InclusiveBetween(0, Double.MaxValue)
+                .WithMessage("Uinit Price should be between 0 to {Double.MaxValue}");
+
+            RuleFor(temp => temp.QuantityInStock)
+                .InclusiveBetween(0, int.MaxValue)
+                .WithMessage("Uinit Price should be between 0 to {int.MaxValue}");
+        }
+    }
+}

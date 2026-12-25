@@ -1,0 +1,128 @@
+[
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_0",
+    "RelativePath": "api/products",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_3",
+    "RelativePath": "api/products",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "addProductRequest",
+        "Type": "BusinessLogicLayer.DTO.AddProductRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_4",
+    "RelativePath": "api/products",
+    "HttpMethod": "PUT",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "updateRequest",
+        "Type": "BusinessLogicLayer.DTO.ProductUpdateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_5",
+    "RelativePath": "api/products/{productId}",
+    "HttpMethod": "DELETE",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "productId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_2",
+    "RelativePath": "api/products/search/{searchstring}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "searchstring",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProductMicroservice.API.ApiEndpoints.ProductApiEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapApiEndPoint\u003Eb__0_1",
+    "RelativePath": "api/products/search/productid/{productID}",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "productID",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

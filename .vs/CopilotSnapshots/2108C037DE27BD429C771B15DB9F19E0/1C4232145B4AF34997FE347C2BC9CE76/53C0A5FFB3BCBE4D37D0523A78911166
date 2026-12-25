@@ -1,0 +1,9 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace BusinessLogicLayer.DTO
+{
+    public record ProductUpdateRequest(Guid ProductId,string? ProductName, CategoryOption CategoryOption, double UnitPrice, int? QuantityInStock); 
+   
+}

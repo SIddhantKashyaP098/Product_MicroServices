@@ -1,0 +1,65 @@
+﻿using BusinessLogicLayer.DTO;
+using BusinessLogicLayer.ServiceContract;
+
+namespace ProductMicroservice.API.ApiEndpoints
+{
+    public static class ProductApiEndpoint 
+    {
+        public static IEndpointRouteBuilder MapApiEndPoint(this IEndpointRouteBuilder app)
+        {
+            // this is in Extension Method to IEndPointRouteBuiler 
+            // first api is get : / api/products
+            app.MapGet("/api/products", async (IProductService productService) =>
+            {
+            List<ProductResponse?> productResponses=   await  productService.GetProducts();
+                return Results.Ok(productResponses);
+            });
+
+            // second is get Product by id : api/products/search/productid/{productID}
+            app.MapGet("api/products/search/productid/{productID}", async (IProductService productService, Guid productID) =>
+            {
+                ProductResponse? productResponse = await productService.GetProductByConditions(temp => temp.ProductId == productID);
+                return Results.Ok(productResponse);
+            });
+
+            // third one is get all products by search string : api/products/search/{searchstring}
+
+            app.MapGet("api/products/search/{searchstring}", async (IProductService productService, string searchstring) =>
+            {
+            List<ProductResponse?> productByProductName= await productService.GetProductsByConditions(temp => temp.ProductName.Contains(searchstring,StringComparison.OrdinalIgnoreCase)); 
+
+            List<ProductResponse?> productByCategoryName = await productService.GetProductsByConditions(temp => temp.Category.Contains(searchstring,StringComparison.OrdinalIgnoreCase)); 
+
+                var Products = productByCategoryName.Union(productByProductName).ToList();
+                return Results.Ok(Products); 
+
+            });
+
+            // 4th one : Post: api/products 
+
+            app.MapPost("api/products ", async (IProductService productService, AddProductRequest addProductRequest) =>
+            {
+               ProductResponse? productResponse=  await productService.AddProduct(addProductRequest); 
+                return Results.Ok(productResponse);
+            });
+
+            // 5th one : Update Product put : api/products 
+
+            app.MapPut("api/products", async (IProductService productService, ProductUpdateRequest updateRequest) =>
+            {
+                ProductResponse? productResponse = await productService.UpdateProduct(updateRequest);
+                return Results.Ok(productResponse);
+            });
+
+            // 6th one : Delete Product : Delete: api/products/{productId} 
+
+            app.MapDelete("api/products/{productId}", async (IProductService productService, Guid productID) =>
+            {
+              bool status =   await productService.DeleteProduct(productID);
+                return Results.Ok(status);
+            }); 
+
+            return app;
+        }
+    }
+}

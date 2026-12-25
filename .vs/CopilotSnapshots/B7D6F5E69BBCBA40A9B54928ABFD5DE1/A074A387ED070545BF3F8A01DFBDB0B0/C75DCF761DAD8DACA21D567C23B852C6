@@ -1,0 +1,22 @@
+﻿using BusinessLogicLayer;
+using DataAccessLayer;
+using FluentValidation.AspNetCore;
+using ProductMicroservice.API.Middleware;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add essential services form Data Access Layer and Business logic layer 
+builder.Services.AddDataAccessLayer();
+builder.Services.AddBusinessLogicLayer();
+
+builder.Services.AddControllers(); 
+
+// fluent Validations 
+builder.Services.AddFluentValidationAutoValidation();
+
+
+var app = builder.Build();
+
+app.UseExceptionHandlingMiddleware(); 
+
+app.Run();
